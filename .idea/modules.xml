@@ -3,6 +3,8 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/corpo-graph.iml" filepath="$PROJECT_DIR$/.idea/corpo-graph.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/corpo-graph-api.iml" filepath="$PROJECT_DIR$/.idea/corpo-graph-api.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/corpo-graph-ingest.iml" filepath="$PROJECT_DIR$/.idea/corpo-graph-ingest.iml" />
     </modules>
   </component>
 </project>

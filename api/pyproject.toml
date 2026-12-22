@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corpo-graph-api"
+version = "0.1.0"
+description = "HTTP API for corpo-graph"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi==0.165.1",
+    "uvicorn==0.55.0",
+]
+
+# Code runs directly from src/; installing this project only installs its dependencies.
+[tool.setuptools]
+py-modules = []
