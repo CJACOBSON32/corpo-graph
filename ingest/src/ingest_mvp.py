@@ -1,7 +1,8 @@
 """MVP ingestion: EDGAR public-company slice -> ENTITY / ENTITY_NAME / IDENTIFIER /
 OWNERSHIP_EDGE (consolidates, from Exhibit 21) / REVIEW_QUEUE / VALUATION_SNAPSHOT.
 
-    export SEC_USER_AGENT="Your Name you@example.com"
+    cp .env-example .env                                     # then fill it in
+    docker compose up -d --wait                              # local PostgreSQL
     python create_db.py
     python ingest_mvp.py --tickers AAPL,MSFT,GOOGL,BRK-B     # a hand-picked slice
     python ingest_mvp.py --limit 25 --valuation              # first 25 filers + market cap (Stooq)
@@ -323,12 +324,12 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=10, help="first N filers when no tickers/ciks given")
     ap.add_argument("--valuation", action="store_true", help="also fetch shares x Stooq close (testing only)")
     ap.add_argument("--no-ex21", action="store_true")
-    ap.add_argument("--url", help="SQLAlchemy URL (default $DATABASE_URL)")
+    ap.add_argument("--url", help="SQLAlchemy URL (default: built from .env)")
     ap.add_argument("--raw-dir", default="raw")
     ap.add_argument("--user-agent", default=os.environ.get("SEC_USER_AGENT"))
     args = ap.parse_args(argv)
     if not args.user_agent:
-        ap.error('set SEC_USER_AGENT or --user-agent "Your Name you@example.com"')
+        ap.error('set SEC_USER_AGENT in .env or pass --user-agent "Your Name you@example.com"')
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     client = EdgarClient(args.user_agent, args.raw_dir)

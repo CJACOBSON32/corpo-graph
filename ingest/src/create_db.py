@@ -4,7 +4,7 @@
     python create_db.py --reset --yes         # DROP the database, then recreate (destroys all data)
     python create_db.py --url postgresql+psycopg://user:pw@host:5432/ownership_graph
 
-The target database name is taken from the URL (default: ownership_graph). Needs a role with
+Connection settings come from .env (copy .env-example); --url overrides them. Needs a role with
 CREATEDB, or pre-create the empty database and the script will skip that step.
 """
 import argparse
@@ -57,7 +57,7 @@ def create_tables(engine) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--url", help="SQLAlchemy URL (default: $DATABASE_URL)")
+    ap.add_argument("--url", help="SQLAlchemy URL (default: built from .env)")
     ap.add_argument("--reset", action="store_true", help="drop the database first")
     ap.add_argument("--yes", action="store_true", help="confirm --reset")
     args = ap.parse_args(argv)

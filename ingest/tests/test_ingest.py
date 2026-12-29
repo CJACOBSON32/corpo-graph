@@ -1,8 +1,8 @@
 """Offline end-to-end test: schema creation + MVP ingestion against a throwaway PostgreSQL DB.
 
-    TEST_DATABASE_URL=postgresql+psycopg://user:pw@localhost:5432/og_test pytest -q test_ingest.py
+    pytest -q test_ingest.py
 
-The database named in the URL is created before and dropped after the run. All SEC/Stooq data is
+Uses the server from .env with a separate database, og_test (or TEST_DATABASE_URL if set). It is created before and dropped after the run. All SEC/Stooq data is
 SYNTHETIC (fake companies, fake CIKs): SEC is not reachable from the dev sandbox, so this tests the
 code paths, not the real response formats (see UNVERIFIED items in architecture.md).
 """
@@ -18,12 +18,13 @@ from sqlalchemy.orm import Session
 
 import ingest_mvp as im
 from create_db import create_database, create_tables, drop_database
-from db import get_engine
+from db import get_engine, get_url
 from edgar_client import FetchError
 from models import Entity, EntityName, Identifier, OwnershipEdge, ReviewQueue, ValuationSnapshot
 from names import normalize_name
 
-TEST_URL = os.environ.get("TEST_DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/og_test")
+TEST_URL = os.environ.get("TEST_DATABASE_URL") or (
+    make_url(get_url()).set(database="og_test").render_as_string(hide_password=False))
 
 
 # ------------------------------------------------------------------ synthetic SEC world

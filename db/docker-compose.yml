@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres
+    container_name: ownership_graph_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: og_user
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: ownership_graph
+    ports:
+      - "127.0.0.1:5432"   # localhost only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

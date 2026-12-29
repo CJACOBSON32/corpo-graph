@@ -2,7 +2,7 @@
 <module external.system.id="pyproject.toml" type="PYTHON_MODULE" version="4">
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/ingest">
-      <sourceFolder url="file://$MODULE_DIR$/ingest/src" />
+      <sourceFolder url="file://$MODULE_DIR$/ingest/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/ingest/.venv" />
     </content>
     <orderEntry type="jdk" jdkName="~\Projects\PycharmProjects\corpo-graph\ingest\.venv" jdkType="Python SDK" />
